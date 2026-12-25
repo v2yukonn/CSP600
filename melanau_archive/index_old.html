@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echoes of a Culture | Melanau Cultural Heritage Archive</title>
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js ES6 Module Import Map -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+</head>
+<body>
+
+    <!-- ===================================================================
+         MAIN TOP NAVIGATION BAR (Shown on Landing & Collections)
+         =================================================================== -->
+    <header class="top-nav" id="main-navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo" data-nav="landing">
+                <span class="brand-icon">&#9650;</span>
+                <span class="brand-text">Echoes of A Culture</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-nav="landing">Home</a>
+                <a href="#" class="nav-item" data-nav="collections">Collections</a>
+                <button class="nav-explore-btn" data-nav="map">EXPLORE</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================
+         VIEW 1: LANDING PAGE (Hero + Who Are The Melanau + Dark Modules)
+         =================================================================== -->
+    <div id="view-landing" class="view-section">
+        <!-- Section 1A: Hero Banner -->
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-kicker">A WEB-BASED INTERACTIVE DIGITAL ARCHIVE</span>
+                <h1>Preserving the Heritage of<br>the Melanau</h1>
+                <p>Safeguarding indigenous history from the rising tide of digital extinction.<br>Step into an interactive virtual environment where tradition meets modern web architecture.</p>
+                <button class="btn-gold" id="hero-begin-btn">Begin Exploration &rarr;</button>
+                <span class="scroll-hint">SCROLL TO DISCOVER</span>
+            </div>
+        </section>
+
+        <!-- Section 1B: Cultural Significance (Who are the Melanau?) -->
+        <section class="significance-section">
+            <div class="section-container split-significance">
+                <div class="sig-text-col">
+                    <span class="section-kicker">CULTURAL SIGNIFICANCE</span>
+                    <h2>Who are the Melanau?</h2>
+                    <p>Recognized as one of the earliest indigenous settlers of Sarawak, the Melanau people constitute the 5th largest ethnic group in the region. Historically concentrated along the central coastal plains and the Rajang river delta through Mukah, Dalat, Oya, and Matu.</p>
+                    <p>Their culture encompasses unique traditional attire, towering architecture, coastal festivals, and spiritual healing rituals governed by the customary laws of <em>Adet</em>.</p>
+                    <blockquote class="sig-quote">
+                        "Preserving these traditional assets is crucial to maintain social identity, historical continuity, and a sense of belonging among the community."
+                    </blockquote>
+                </div>
+
+                <div class="sig-archival-desk">
+                    <!-- Card 1: Museum Index Card -->
+                    <div class="desk-card text-card card-rotate-left">
+                        <h3>5th</h3>
+                        <p>Largest Ethnic Group in Sarawak.</p>
+                    </div>
+
+                    <!-- Card 2: Physical Photo Print (Coastal) -->
+                    <div class="desk-card photo-card card-rotate-right">
+                        <div class="photo-frame" id="bento-img-1"></div>
+                        <p class="photo-caption">The Mukah and Oya river deltas, the historical heartland of the Melanau coastal settlements.</p>
+                    </div>
+
+                    <!-- Card 3: Museum Index Card -->
+                    <div class="desk-card text-card card-rotate-right-slight">
+                        <h3>Sago</h3>
+                        <p>The traditional dietary staple, uniquely cultivated in the dense peat swamp forests of the coast.</p>
+                    </div>
+
+                    <!-- Card 4: Physical Photo Print (Kaul) -->
+                    <div class="desk-card photo-card card-rotate-left-slight">
+                        <div class="photo-frame" id="bento-img-2"></div>
+                        <p class="photo-caption">The annual Pesta Kaul purification festival held to appease the spirits of the sea, land, and forest.</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1C: Guided Curatorial Pathways (Rule-Based Intent Launcher) -->
+        <section class="pathways-section">
+            <div class="section-container">
+                <div class="pathways-header">
+                    <div>
+                        <span class="section-kicker">INTELLIGENT ARCHIVE CURATION</span>
+                        <h2>Choose Your Exploration Pathway</h2>
+                        <p>Select a cultural domain below to activate our <strong>Rule-Based Recommendation Engine</strong> and generate a tailored collection of 3D artifacts and historical records.</p>
+                    </div>
+                    <button class="btn-outline-dark" data-nav="collections">View All 16 Records &rarr;</button>
+                </div>
+
+                <!-- 1. The Museum Accordion -->
+                <div class="museum-accordion">
+                    <!-- Pathway 1: Rule R1 -->
+                    <div class="accordion-row pathway-card" data-launch-intent="festivals_community">
+                        <div class="row-bg" id="bg-tibow"></div>
+                        <div class="row-overlay"></div>
+                        <div class="row-visible">
+                            <span class="row-rule">FESTIVALS</span>
+                            <h3>Festivals &amp; Coastal Community</h3>
+                            <span class="row-arrow">&darr;</span>
+                        </div>
+                        <div class="row-hidden">
+                            <p>Explore the purification rituals of Pesta Kaul, the giant bamboo Tibow swing, Seraheng offering poles, and coastal culinary traditions.</p>
+                            <span class="row-meta">Includes <strong>3D Tibow Swing</strong> + 3 Records &rarr;</span>
+                        </div>
+                    </div>
+
+                    <!-- Pathway 2: Rule R2 -->
+                    <div class="accordion-row pathway-card" data-launch-intent="craftsmanship_daily">
+                        <div class="row-bg" id="bg-terendak"></div>
+                        <div class="row-overlay"></div>
+                        <div class="row-visible">
+                            <span class="row-rule">CRAFTSMANSHIP</span>
+                            <h3>Craftsmanship &amp; Livelihood</h3>
+                            <span class="row-arrow">&darr;</span>
+                        </div>
+                        <div class="row-hidden">
+                            <p>Discover indigenous sago palm weaving, the iconic conical Terendak sun hat, regal Baju Baban attire, and traditional Linut preparation.</p>
+                            <span class="row-meta">Includes <strong>3D Terendak Hat</strong> + 2 Records &rarr;</span>
+                        </div>
+                    </div>
+
+                    <!-- Pathway 3: Rule R3 -->
+                    <div class="accordion-row pathway-card" data-launch-intent="spiritual_healing">
+                        <div class="row-bg" id="bg-jerunei"></div>
+                        <div class="row-overlay"></div>
+                        <div class="row-visible">
+                            <span class="row-rule">SPIRITUALITY</span>
+                            <h3>Spiritual &amp; Healing Beliefs</h3>
+                            <span class="row-arrow">&darr;</span>
+                        </div>
+                        <div class="row-hidden">
+                            <p>Examine aristocratic Jerunei burial totems, spirit-diagnosing Belum carvings, A-Bayoh shamanism, and the cosmic laws of Adet.</p>
+                            <span class="row-meta">Includes <strong>3D Jerunei &amp; Belum</strong> + 4 Records &rarr;</span>
+                        </div>
+                    </div>
+
+                    <!-- Pathway 4: Rule R4 -->
+                    <div class="accordion-row pathway-card" data-launch-intent="architecture_folklore">
+                        <div class="row-bg" id="bg-tallhouse"></div>
+                        <div class="row-overlay"></div>
+                        <div class="row-visible">
+                            <span class="row-rule">FOLKLORE</span>
+                            <h3>Architecture &amp; Oral Folklore</h3>
+                            <span class="row-arrow">&darr;</span>
+                        </div>
+                        <div class="row-hidden">
+                            <p>Uncover the fortified Melanau Tall House (Rumah Tinggi) alongside documented oral epics of Sirat Tadan and the 15 celestial worlds.</p>
+                            <span class="row-meta">Includes <strong>Tall House</strong> + 2 Oral Epics &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. The macOS-Style Floating Dock -->
+                <div class="dock-wrapper">
+                    <div class="floating-3d-dock">
+                        <span class="dock-badge">WEBGL 3D ARTIFACTS</span>
+                        <div class="dock-divider"></div>
+                        <!-- Notice the "quick-3d-btn" class is kept here so app.js still fires -->
+                        <button class="dock-btn quick-3d-btn" data-open-id="1"><span class="d-icon">&#8767;</span> Tibow Swing</button>
+                        <button class="dock-btn quick-3d-btn" data-open-id="2"><span class="d-icon">&#9651;</span> Terendak Hat</button>
+                        <button class="dock-btn quick-3d-btn" data-open-id="3"><span class="d-icon">&#9962;</span> Jerunei Pole</button>
+                        <button class="dock-btn quick-3d-btn" data-open-id="4"><span class="d-icon">&#10022;</span> Belum Carving</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 2: UI - EXPLORE (MELANAU COMMUNITY MAP)
+         =================================================================== -->
+    <div id="view-map" class="view-section hidden">
+        <div class="map-header-bar">
+            <a href="#" class="back-link" data-nav="landing">&larr; Return to Archive</a>
+            <div class="map-progress-box">
+                <div class="progress-labels">
+                    <span>LANDMARKS EXPLORED</span>
+                    <strong id="landmark-counter">1 / 4</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="landmark-bar" style="width: 25%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-title-block">
+            <h1>MELANAU <span>COMMUNITY MAP</span></h1>
+            <p>&#9678; SELECT COASTAL &amp; RIVER LANDMARKS TO INSPECT 3D ARTIFACTS OR BROWSE ALL COLLECTIONS.</p>
+        </div>
+
+        <div class="map-board-wrapper">
+            <div class="map-canvas-board">
+                <!-- Decorative River & Coastal Path SVG -->
+                <svg class="river-svg" viewBox="0 0 1000 450" preserveAspectRatio="none">
+                    <!-- Dashed walking trail -->
+                    <path d="M 180 420 Q 220 260 190 160 T 420 200 T 680 150 T 830 300" fill="none" stroke="#d5dce2" stroke-width="2" stroke-dasharray="6,6"/>
+                    <!-- Coastal River Curve -->
+                    <path d="M 0 130 Q 240 165 450 225 T 1000 325" fill="none" stroke="#c8def6" stroke-width="18" stroke-linecap="round"/>
+                    <path d="M 0 130 Q 240 165 450 225 T 1000 325" fill="none" stroke="#dcebfb" stroke-width="8" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Landmark 1: Tibow Swing (Festival Coast) -->
+                <button class="map-node active-node" style="top: 32%; left: 18%;" data-id="1" title="Inspect The Tibow Swing">
+                    <span class="node-ring"></span>
+                    <span class="node-core">&#9875;</span>
+                    <span class="node-tag">THE TIBOW SWING (3D)</span>
+                </button>
+
+                <!-- Landmark 2: Terendak Hat (Craft Village) -->
+                <button class="map-node" style="top: 66%; left: 26%;" data-id="2" title="Inspect The Terendak Hat">
+                    <span class="node-ring"></span>
+                    <span class="node-core">&#9651;</span>
+                    <span class="node-tag">THE TERENDAK (3D)</span>
+                </button>
+
+                <!-- Landmark 3: Jerunei Pole (Sacred Grove) -->
+                <button class="map-node" style="top: 34%; left: 54%;" data-id="3" title="Inspect The Jerunei Burial Pole">
+                    <span class="node-ring"></span>
+                    <span class="node-core">&#9962;</span>
+                    <span class="node-tag">THE JERUNEI POLE (3D)</span>
+                </button>
+
+                <!-- Landmark 4: Belum Carving (Shaman Sanctuary) -->
+                <button class="map-node" style="top: 68%; left: 68%;" data-id="4" title="Inspect The Belum Carving">
+                    <span class="node-ring"></span>
+                    <span class="node-core">&#10022;</span>
+                    <span class="node-tag">BELUM CARVING (3D)</span>
+                </button>
+
+                <!-- Landmark 5: Melanau Tall House (2D Architecture) -->
+                <button class="map-node node-secondary" style="top: 44%; left: 82%;" data-id="7" title="Inspect The Melanau Tall House">
+                    <span class="node-core">&#8962;</span>
+                    <span class="node-tag">THE TALL HOUSE</span>
+                </button>
+
+                <div class="map-compass">
+                    <div class="compass-circle">&#10148;</div>
+                    <span>MUKAH / OYA DELTA</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 3: UI - COLLECTIONS (ALL ITEMS + RULE-BASED INTENT ENGINE)
+         =================================================================== -->
+    <div id="view-collections" class="view-section hidden">
+        <div class="collections-container">
+            <div class="collections-header">
+                <h1>Complete Archive Collection</h1>
+            </div>
+
+            <!-- Unified Search, Intent, and Format Toolbar -->
+            <div class="collections-toolbar">
+                <div class="search-box">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" id="archive-search-input" placeholder="Search the archives by title, tag (#kaul, #spirits), or theme...">
+                </div>
+
+                <div class="category-pills" id="collections-intent-pills">
+                    <button class="cat-pill active" data-intent="all">All</button>
+                    <button class="cat-pill" data-intent="festivals_community">Festivals &amp; Rituals</button>
+                    <button class="cat-pill" data-intent="craftsmanship_daily">Attire &amp; Craft</button>
+                    <button class="cat-pill" data-intent="spiritual_healing">Spiritual &amp; Healing</button>
+                    <button class="cat-pill" data-intent="architecture_folklore">Architecture &amp; Folklore</button>
+                </div>
+
+                <!-- Format Toggles (Now cleanly centered without the bulky rule banner) -->
+                <div class="format-mini-toggle" id="collections-format-btns">
+                    <button class="fmt-chip active" data-format="all">All Media</button>
+                    <button class="fmt-chip" data-format="3D Model">3D Models Only</button>
+                    <button class="fmt-chip" data-format="2D Text & Image">2D Articles Only</button>
+                </div>
+            </div>
+
+            <!-- Main Collection Cards Grid -->
+            <div class="collections-grid" id="collections-grid">
+                <!-- Populated dynamically via api/recommend.php -->
+            </div>
+
+            <!-- Secondary Other Items Grid (When an intent rule is active) -->
+            <div id="collections-others-wrapper" class="others-wrapper hidden">
+                <h3 class="others-heading">Other Archive Materials (Outside Current Intent Rule)</h3>
+                <div class="collections-grid" id="collections-others-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 4: UI - MATERIAL (EDITORIAL ARTICLE + LAUNCH 3D BUTTON + RULE R6)
+         =================================================================== -->
+    <div id="view-material" class="view-section hidden">
+        <div class="material-top-bar">
+            <a href="#" class="back-link" id="material-back-btn">&larr; Back to Archive</a>
+            <span class="material-bar-title">Exhibit Archive</span>
+        </div>
+
+        <div class="material-card-wrapper">
+            <article class="material-sheet">
+                <span class="material-kicker" id="mat-kicker">KINETIC RITUAL / GAME</span>
+                <h1 class="material-title" id="mat-title">The Tibow Swing</h1>
+                <p class="material-subtitle" id="mat-subtitle">A thrilling display of bravery and community bonding during Pesta Kaul.</p>
+
+                <!-- Hero Media Box with Centered Launch 3D Button -->
+                <div class="material-hero-box">
+                    <img id="mat-hero-img" src="" alt="Exhibit Preview">
+                    <div class="material-hero-overlay" id="mat-3d-overlay">
+                        <button class="btn-launch-3d" id="launch-3d-btn">
+                            &#10022; Launch 3D Viewer
+                        </button>
+                        <span class="launch-subtext" id="mat-launch-subtext">INTERACTIVE WEBGL / THREE.JS ARTIFACT</span>
+                    </div>
+                </div>
+
+                <!-- Full Ethnographic Text -->
+                <div class="material-body-text" id="mat-full-text"></div>
+
+                <!-- Metadata Tags Box -->
+                <div class="material-tags-bar">
+                    <span class="tags-label">ARCHIVE METADATA TAGS:</span>
+                    <div class="tags-list" id="mat-tags-list"></div>
+                </div>
+            </article>
+
+            <!-- RULE R6: Weighted Tag-Intersection Related Recommendations -->
+            <section class="material-related-box">
+                <div class="related-box-header">
+                    <div>
+                        <span class="section-kicker">RULE R6 &bull; WEIGHTED TAG-INTERSECTION SCORING</span>
+                        <h3>Recommended Related Materials</h3>
+                        <p id="mat-r6-explanation">Calculated using shared metadata tags and primary intent weights.</p>
+                    </div>
+                </div>
+                <div class="collections-grid" id="mat-related-grid">
+                    <!-- Top 4 related items injected here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 5: UI - 3D CANVAS (FULLSCREEN THREE.JS + TIBOW PHYSICS TELEMETRY)
+         =================================================================== -->
+    <div id="view-canvas" class="view-section hidden">
+        <!-- Dark Top Bar -->
+        <div class="canvas-topbar">
+            <button class="btn-exit-viewer" id="exit-canvas-btn">&larr; Exit Viewer</button>
+            <span class="canvas-center-title" id="canvas-header-title">Tibow &mdash; 3D Viewer</span>
+            <span class="physics-status-pill" id="canvas-status-pill">&#9679; WEBGL ENGINE ACTIVE</span>
+        </div>
+
+        <!-- Telemetry Overlay (Top Left - Shown for Tibow Physics / 3D Inspection) -->
+        <div class="telemetry-panel" id="telemetry-panel">
+            <span class="telemetry-title">KINETIC TELEMETRY</span>
+            <div class="telemetry-row">Angle: <strong id="tel-angle">0.0&deg;</strong></div>
+            <div class="telemetry-row">Velocity: <strong id="tel-velocity">0.000 rad/s</strong></div>
+            <div class="telemetry-row">Asset: <strong id="tel-asset-status">Procedural / GLB</strong></div>
+        </div>
+
+        <!-- Main WebGL Mount Container -->
+        <div id="webgl-mount"></div>
+
+        <!-- Bottom Physics Controls (Shown specifically when viewing the Tibow Swing) -->
+        <div class="canvas-bottom-controls" id="tibow-physics-controls">
+            <button class="btn-physics-push" id="btn-push-swing">&#9654; Apply Force (Push)</button>
+            <button class="btn-physics-dampen" id="btn-dampen-swing">&#8635; Dampen Force</button>
+        </div>
+    </div>
+
+    <!-- Core Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GLTF Loader for .glb files -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <!-- OrbitControls for Camera Dragging -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- Your Main Application Logic -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
